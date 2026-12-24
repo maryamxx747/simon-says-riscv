@@ -90,3 +90,9 @@ costs two. Sleep duration and simulator overhead are excluded.
 
 These estimates cover different paths. A whole-game estimate requires
 dynamic counts from the same gameplay sample, weighted by instruction count.
+
+## Member 3 integration
+
+See [game flow, Part 2 Q1, Q2 and Q6, and test instructions](MEMBER3.md).
+Run `java -cp rars1_6.jar GameTest.java fast` with JDK 17 for a scripted
+keyboard, score, bitmap and restart regression test.

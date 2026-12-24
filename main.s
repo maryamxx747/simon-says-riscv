@@ -1,7 +1,9 @@
 # main
 # Inputs: MMIO keyboard and RARS clock
 # Outputs: bitmap board, score and Run I/O prompts
-# Changes: s0-s3, a0-a3, a7, t0-t6, ra
+# Changes: s0-s4, a0-a3, a7, t0-t6, ra
+# s0 = score, s1 = round length, s2 = playback/input index
+# s3 = highlight timer, s4 = selected square across procedure calls
 .data
 watch: .asciz "\nWatch the sequence.\n"
 play:  .asciz "Repeat with 1-4.\n"
@@ -46,14 +48,17 @@ playback:
 frame:
     jal  read_key
     beqz a0, fade
-    addi a3, a0, -49
+    addi s4, a0, -49           # ASCII '1'..'4' -> 0..3
+    li   t0, 4
+    bgeu s4, t0, game_over     # unsigned comparison also rejects negatives
+    mv   a3, s4
     la   a0, sequence
     mv   a1, s1
     mv   a2, s2
     jal  check_sequence
     beqz a0, game_over
-    mv   s3, a0
-    mv   a0, a3
+    mv   s3, a0                # temporarily hold check result across drawing
+    mv   a0, s4
     jal  draw_board
     addi s2, s2, 1
     li   t0, 2
@@ -87,6 +92,9 @@ game_over:
 victory:
     la   a0, won
 end_game:
+    mv   s4, a0
+    jal  read_key               # ignore any key buffered before the prompt
+    mv   a0, s4
     li   a7, 4
     ecall
     li   a0, -1
