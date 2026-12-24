@@ -11,7 +11,7 @@ Four coloured squares flash a growing random sequence and the player repeats it 
 | Maryam Nor Hassan | 534344 | Graphics: drawing procedures and drawing loop optimization |
 | Juwairiya Haroon | 505494 | Game logic and baseline CPI |
 | Zainab Hashmi | 501868 | Input and integration |
-| | | Score and Ripes analysis |
+| Muskan Ejaz | 522695 | Score display, Ripes experiments and final report assembly |
 
 ## Files
 
@@ -24,6 +24,16 @@ Four coloured squares flash a growing random sequence and the player repeats it 
 | `main.s` | Game loop, keyboard input, restart |
 | `score.s` | Score display |
 | `test_logic.s` | Fixed-input RARS regression tests |
+| `test_score.s` | Score display test that checks the bitmap memory |
+| `GameTest.java` | Scripted full-game regression test and instruction counts |
+| `ScoreTest.java` | Score test in the full game, including a 256-round win |
+| `ripes/` | Ripes baseline and optimized routines, runner and results |
+| `screenshots/` | Gameplay and Ripes evidence |
+| `MEMBER3.md` | Input, integration and Part 2 Q1, Q2 and Q6 |
+| `MEMBER4.md` | Score display and Part 3 Ripes analysis |
+| `MEMBER4_VIVA_PREP.md` | Viva notes for Member 4 |
+| `SUBMISSION_CHECKLIST.md` | Deliverables, test results and reproduction commands |
+| `Simon_Says_RISCV_Final_Report.docx` | Combined final report |
 
 ## Setup in RARS
 
@@ -55,6 +65,8 @@ Open each test separately, press **F3**, then **F5**.
 - `test_logic.s` prints `PASS` in Run I/O if seeding, sequence growth,
   answer checking, the capacity limit and reset work. No tools are needed.
 - `test_graphics.s` flashes all four squares with the Bitmap Display connected.
+- `test_score.s` prints `PASS` if the scores 000, 001, 009, 010, 099, 100, 255 and
+  256 are drawn correctly after each other and no other pixel or register changes.
 
 ## Game logic
 
@@ -97,3 +109,18 @@ dynamic counts from the same gameplay sample, weighted by instruction count.
 See [game flow, Part 2 Q1, Q2 and Q6, and test instructions](MEMBER3.md).
 Run `java -cp rars1_6.jar GameTest.java fast` with JDK 17 for a scripted
 keyboard, score, bitmap and restart regression test.
+
+## Member 4 score and Ripes analysis
+
+See [score tests, pipeline analysis and measured results](MEMBER4.md) and
+[how to run the Ripes experiments](ripes/README.md).
+
+~~~powershell
+java -cp rars1_6.jar ScoreTest.java
+java -cp rars1_6.jar ScoreTest.java win
+python ripes/run_experiments.py C:\path\to\Ripes.exe
+~~~
+
+On the Ripes 5-stage processor the optimized `check_sequence` needs 10 cycles
+instead of 13 for a correct square. The branchless `lfsr_next` was not faster
+than the original, so the game keeps the original routines in `logic.s`.

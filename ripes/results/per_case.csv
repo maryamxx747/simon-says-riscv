@@ -1,0 +1,32 @@
+program,input,instructions,load_use_stalls,flush_bubbles,cycles,result
+lfsr_baseline,0x0001,7,0,2,9,PASS
+lfsr_baseline,0x0002,4,0,4,8,PASS
+lfsr_baseline,0xACE1,7,0,2,9,PASS
+lfsr_baseline,0x8000,4,0,4,8,PASS
+lfsr_baseline,0xFFFF,7,0,2,9,PASS
+lfsr_branchless_li,0x0001,8,0,2,10,PASS
+lfsr_branchless_li,0x0002,8,0,2,10,PASS
+lfsr_branchless_li,0xACE1,8,0,2,10,PASS
+lfsr_branchless_li,0x8000,8,0,2,10,PASS
+lfsr_branchless_li,0xFFFF,8,0,2,10,PASS
+lfsr_optimized,0x0001,7,0,2,9,PASS
+lfsr_optimized,0x0002,7,0,2,9,PASS
+lfsr_optimized,0xACE1,7,0,2,9,PASS
+lfsr_optimized,0x8000,7,0,2,9,PASS
+lfsr_optimized,0xFFFF,7,0,2,9,PASS
+check_sequence_baseline,correct first,8,1,4,13,PASS
+check_sequence_baseline,correct middle,8,1,4,13,PASS
+check_sequence_baseline,correct last,9,1,2,12,PASS
+check_sequence_baseline,wrong square,6,1,4,11,PASS
+check_sequence_baseline,index = length,3,0,4,7,PASS
+check_sequence_baseline,index > length,3,0,4,7,PASS
+check_sequence_baseline,negative index,3,0,4,7,PASS
+check_sequence_baseline,empty sequence,3,0,4,7,PASS
+check_sequence_optimized,correct first,8,0,2,10,PASS
+check_sequence_optimized,correct middle,8,0,2,10,PASS
+check_sequence_optimized,correct last,8,0,2,10,PASS
+check_sequence_optimized,wrong square,7,0,4,11,PASS
+check_sequence_optimized,index = length,3,0,4,7,PASS
+check_sequence_optimized,index > length,3,0,4,7,PASS
+check_sequence_optimized,negative index,3,0,4,7,PASS
+check_sequence_optimized,empty sequence,3,0,4,7,PASS

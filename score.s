@@ -3,9 +3,13 @@
 digits: .half 0x7b6f,0x2492,0x73e7,0x73cf,0x5bc9,0x79cf,0x79ef,0x7249,0x7bef,0x7bcf
 .text
 # draw_score
+# Purpose: show the score as three decimal digits (000-256) on the bitmap
 # Inputs: a0 = completed rounds (0-256)
 # Outputs: three decimal digits between the squares, including leading zeros
-# Changes: a0, t0-t6
+#          (white 0x00FFFFFF on black, no return value in a register)
+# Changes: a0, t0-t6 (all s registers, a1-a7, sp and ra are preserved)
+# Method: draws from the ones digit to the hundreds digit, bottom-right pixel
+#         first. All 15 pixels of a digit are stored, so old pixels are cleared.
 draw_score:
     li   t0, 0x10040954        # x=21, y=18, bottom right of last digit
     li   t1, 3
