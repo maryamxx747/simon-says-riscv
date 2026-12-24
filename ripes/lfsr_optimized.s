@@ -53,3 +53,4 @@ lfsr_next:
     ret
 # END ROUTINE
 program_end:
+    nop
