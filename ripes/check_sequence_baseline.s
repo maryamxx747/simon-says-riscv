@@ -68,3 +68,4 @@ wrong_step:
     ret
 # END ROUTINE
 program_end:
+    nop
