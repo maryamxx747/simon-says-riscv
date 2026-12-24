@@ -33,8 +33,7 @@ next_test:
     sltiu s6, t0, 1             # 1 only when all 5 tests passed
     la   t0, status
     sw   s6, 0(t0)
-    li   a7, 10
-    ecall
+    j    program_end
 
 # BEGIN ROUTINE
 # lfsr_next
@@ -51,3 +50,4 @@ lfsr_next:
 lfsr_done:
     ret
 # END ROUTINE
+program_end:
