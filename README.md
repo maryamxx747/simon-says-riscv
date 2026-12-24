@@ -9,7 +9,7 @@ Four coloured squares flash a growing random sequence and the player repeats it 
 | Group Member Name | Reg. No | Role in Team |
 |---|---|---|
 | Maryam Nor Hassan | 534344 | Graphics: drawing procedures and drawing loop optimization |
-| | | Game logic and baseline CPI |
+| Juwairiya Haroon | 505494 | Game logic and baseline CPI |
 | | | Input and integration |
 | | | Score and Ripes analysis |
 
