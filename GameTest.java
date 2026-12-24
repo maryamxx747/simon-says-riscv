@@ -30,6 +30,22 @@ class GameTest {
         memory.setWord(CTRL + 4, ascii);
         memory.setWord(CTRL, 1);
     }
+    // Decode the three displayed digits independently of the game's score register.
+    static void checkScore(int score) throws Exception {
+        int[] glyphs = {0x7b6f, 0x2492, 0x73e7, 0x73cf, 0x5bc9, 0x79cf, 0x79ef, 0x7249, 0x7bef, 0x7bcf};
+        for (int left = 19; left >= 11; left -= 4) {
+            int bits = 0;
+            for (int y = 14; y <= 18; y++) {
+                for (int x = left; x < left + 3; x++) {
+                    int pixel = memory.getWordNoNotify(0x10040000 + 4 * (32 * y + x));
+                    check(pixel == 0 || pixel == 0xffffff, "score pixel colour");
+                    bits = (bits << 1) | (pixel & 1);
+                }
+            }
+            check(bits == glyphs[score % 10], "displayed digit at x=" + left);
+            score /= 10;
+        }
+    }
     static void fetch(int pc) throws Exception {
         int code = memory.getStatementNoNotify(pc).getBinaryStatement();
         // Exit at the next console call after verifying restart.
@@ -64,10 +80,10 @@ class GameTest {
             games++;
             RegisterFile.updateRegister(10, 0xace1);
         }
+        if (pc == next) checkScore(reg(8));
         if (pc == next && games == 2) {
             check(reg(8) == 0 && memory.getWord(label("length")) == 0, "reset");
             done = true;
-
         }
         if (pc == playback) {
             flashes++;
@@ -83,7 +99,10 @@ class GameTest {
             keys++;
         }
         if (pc == end) check(reg(8) == 6 && keys == 28 && flashes == 28, "game over");
-        if (pc == restart) key('r');
+        if (pc == restart) {
+            checkScore(6);
+            key('r');
+        }
     }
     public static void main(String[] args) throws Exception {
         invalid = Arrays.asList(args).contains("invalid");

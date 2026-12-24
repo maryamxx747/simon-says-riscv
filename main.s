@@ -114,8 +114,8 @@ restart_wait:
 read_key:
     li   t0, 0xffff0000
     lw   t1, 0(t0)
+    li   a0, 0                  # idle result fills the load-use delay
     andi t1, t1, 1
-    li   a0, 0
     beqz t1, key_done
     lbu  a0, 4(t0)
 key_done:

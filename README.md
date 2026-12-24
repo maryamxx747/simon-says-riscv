@@ -84,9 +84,10 @@ costs two. Sleep duration and simulator overhead are excluded.
   loop branches. The inner loop CPI is 1 + 2(35/156) = **1.449**.
 * **Waiting for input** — With no key or highlight, one pass from
   `frame` back to `frame` executes 14 instructions including seven in
-  `read_key`. The control register load immediately feeds `andi`.
+  `read_key`. Setting the idle result between the load and `andi`
+  removes the immediate load dependency.
   The call, return, three taken conditional branches and loop jump
-  give six transfers. CPI is 1 + 1/14 + 2(6/14) = **1.929**.
+  give six transfers. CPI is 1 + 2(6/14) = **1.857**.
 
 These estimates cover different paths. A whole-game estimate requires
 dynamic counts from the same gameplay sample, weighted by instruction count.

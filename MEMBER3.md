@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Maryam Nor Hassan | 534344 | Graphics, screenshots, Part 2 Q4-5 |
 | 2 | Juwairiya Haroon | 505494 | Sequence logic, Part 2 Q3 |
-| 3 | Pending | Pending | Input, integration, game flow, Part 2 Q1, Q2 and Q6 |
+| 3 | Zainab Hashmi | 501868 | Input, integration, game flow, Part 2 Q1, Q2 and Q6 |
 | 4 | Pending | Pending | Score, Ripes experiments and final report assembly |
 
 ## Part 1 - Game flow
@@ -28,11 +28,11 @@ The recurring path in main.s is frame -> read_key -> fade -> wait_frame -> frame
 | Draw | A match lights a square. After eight idle ticks the board dims. An unchanged board needs no stores. The score changes only on completion or reset. |
 | Sleep | wait_frame requests 20 ms with ecall 32 and jumps to frame. This allows at most about 50 polls per second before simulator overhead. |
 
-On the idle path, the control load immediately feeds andi. The branches to key_done, fade and wait_frame are taken. The call, return and loop jump add three more transfers. On the input path, check_sequence has a byte load immediately followed by bne. The playback byte load feeds a later drawing routine through a call.
+On the idle path, read_key sets the idle result between the control load and andi, avoiding an immediate load dependency. The branches to key_done, fade and wait_frame are taken. The call, return and loop jump add three more transfers. On the input path, check_sequence has a byte load immediately followed by bne. The playback byte load feeds a later drawing routine through a call.
 
 ## Part 2 Q2 - Dynamic instruction mix
 
-GameTest.java used the RARS 1.6 Java API to observe assembled instruction fetches. Both timed runs used seed 0xACE1, injected a pending x during playback and supplied one answer every 14 input frames. The script completed six rounds, missed the last answer of round seven and pressed r to restart. Counting starts at main and includes the first instruction at new_round after reset. Each run requested 30.150 seconds of sleep. Elapsed simulator times were 35.79 s and 35.07 s respectively, including observer overhead.
+GameTest.java used the RARS 1.6 Java API to observe assembled instruction fetches. Both timed runs used seed 0xACE1, injected a pending x during playback and supplied one answer every 14 input frames. The script completed six rounds, missed the last answer of round seven and pressed r to restart. Counting starts at main and includes the first instruction at new_round after reset. Each run requested 30.150 seconds of sleep. Elapsed simulator times were 36.85 s and 35.30 s respectively, including observer overhead.
 
 | Encoding | Baseline count | Baseline share | Optimized count | Optimized share |
 |---|---:|---:|---:|---:|
@@ -48,19 +48,19 @@ Percentages use each run's total and are rounded independently. The I totals inc
 
 ## Part 2 Q6 - Before and after
 
-Only draw_square changes between runs. The optimized routine calculates the first pixel address once, issues 12 stores per row and advances by 128 bytes. Removing per-pixel calls and returns reduces the number of taken transfers. Stores account for a larger percentage because the total instruction count falls much faster than the store count.
+Both runs use the revised read_key. Scheduling the idle result between lw and andi removed 401 immediate load dependencies from each trace, leaving 28 in check_sequence. Only draw_square changes between runs. The optimized routine calculates the first pixel address once, issues 12 stores per row and advances by 128 bytes. Removing per-pixel calls and returns reduces the number of taken transfers. Stores account for a larger percentage because the total instruction count falls much faster than the store count.
 
 | Metric | Original | Optimized |
 |---|---:|---:|
 | Dynamic instructions | 897,265 | 105,813 |
-| Immediate load consumers | 429 | 429 |
+| Immediate load consumers | 28 | 28 |
 | Taken branches plus jumps | 199,554 | 9,714 |
-| Estimated cycles | 1,296,802 | 125,670 |
-| Estimated CPI | 1.445 | 1.188 |
+| Estimated cycles | 1,296,401 | 125,269 |
+| Estimated CPI | 1.445 | 1.184 |
 
 Using the team's Q3 model, cycles = instructions + immediate load consumers + 2 x taken transfers. CPI is cycles divided by instructions. The model charges one base cycle per instruction, including ecalls, and excludes sleep time, host overhead and extra multiply/divide latency. RARS provided the instruction trace. Cycle counts are estimates.
 
-The change removes 791,452 instructions (88.2%) and gives a modeled CPU speedup of 10.32x. The visible pace remains similar because the same sleeps control playback and input. Both traces produced the same rolling hash over all 1,024 bitmap words at every sleep, retained 006 after the error and reset to 000. A separate fast run verified that pressing 0 also ends the game.
+The change removes 791,452 instructions (88.2%) and gives a modeled CPU speedup of 10.35x. The visible pace remains similar because the same sleeps control playback and input. Both traces produced the same rolling hash over all 1,024 bitmap words at every sleep, retained 006 after the error and reset to 000. A separate fast run verified that pressing 0 also ends the game.
 
 ## Reproduction
 
