@@ -1,4 +1,3 @@
-
 .text
 main:
     li   a0, -1
