@@ -7,7 +7,7 @@
 | 1 | Maryam Nor Hassan | 534344 | Graphics, screenshots, Part 2 Q4-5 |
 | 2 | Juwairiya Haroon | 505494 | Sequence logic, Part 2 Q3 |
 | 3 | Zainab Hashmi | 501868 | Input, integration, game flow, Part 2 Q1, Q2 and Q6 |
-| 4 | Pending | Pending | Score, Ripes experiments and final report assembly |
+| 4 | Muskan Ejaz | 522695 | Score display, Ripes experiments and final report assembly |
 
 ## Part 1 - Game flow
 

@@ -1,0 +1,6 @@
+program,processor,result,tests_passed,total_instructions,total_cycles,total_cpi,routine_instructions,load_use_stalls,flush_bubbles,routine_cycles,routine_cpi
+lfsr_baseline,RV32_5S,PASS,5,99,137,1.3838,29,0,14,43,1.4828
+lfsr_branchless_li,RV32_5S,PASS,5,110,144,1.3091,40,0,10,50,1.25
+lfsr_optimized,RV32_5S,PASS,5,105,139,1.3238,35,0,10,45,1.2857
+check_sequence_baseline,RV32_5S,PASS,8,162,232,1.4321,43,4,30,77,1.7907
+check_sequence_optimized,RV32_5S,PASS,8,162,224,1.3827,43,0,26,69,1.6047
